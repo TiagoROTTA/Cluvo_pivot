@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mentor Onboarding</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211c",
+                        "surface-dark": "#1c2623",
+                        "border-dark": "#3c534b",
+                        "text-muted": "#9db8af",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111815; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293833; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c534b; 
+        }
+        
+        /* Range slider styling */
+        input[type=range] {
+            -webkit-appearance: none; /* Hides the slider so that custom slider can be made */
+            width: 100%; /* Specific width is required for Firefox. */
+            background: transparent; /* Otherwise white in Chrome */
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #19e6a2;
+            cursor: pointer;
+            margin-top: -10px; /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+            box-shadow: 0 0 10px rgba(25, 230, 162, 0.5);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #3c534b;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-[#111815] text-white font-display antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#293833] bg-[#111815] px-4 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_319)">
+<path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+</g>
+<defs>
+<clippath id="clip0_6_319"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">Accelerator Mentor Network</h2>
+</div>
+<div class="flex items-center justify-end gap-4 sm:gap-8">
+<div class="hidden sm:flex items-center gap-9">
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Help</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Log Out</a>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-[#3c534b]" data-alt="User avatar placeholder with abstract gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdc6gdhyz6mcuKN6YJ98fIH9gYg1nO8PsxBXvktlHRffI25Gh9kpihejMfbP59Yt76dKlY7fX2gZErE3EA9jKhxMo16iM8Tw7XQ8X3s5jFO7L3o19iiL4120ELoTR2VMUNDm0HpGnDpFnR5z_T-TZO_Eg5N9r6CqQ4gS19lbSOKWWmbHHYYC-NjnATLZGkb50zYfkn0Kp8N0X8xeYVO3xt40Pl6rl3eHV1MM8N8R3r-lJHFs249HTHjEV6YBuj70Q-kg03998uTpw");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex justify-center py-10 px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col max-w-[800px] w-full gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-3">
+<h1 class="text-white text-3xl sm:text-4xl font-black leading-tight tracking-[-0.033em]">Welcome to the Mentor Network</h1>
+<p class="text-text-muted text-base sm:text-lg font-normal leading-normal">Let's build your profile so we can match you with the right founders.</p>
+</div>
+<!-- Form Card -->
+<div class="flex flex-col gap-8 bg-[#161e1b] border border-[#293833] rounded-xl p-6 sm:p-8 shadow-2xl">
+<!-- Section 1: Basic Info -->
+<div class="flex flex-col gap-6">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+<span class="flex items-center justify-center size-8 rounded-full bg-surface-dark border border-border-dark text-primary text-sm">1</span>
+                            The Basics
+                        </h3>
+<div class="flex flex-col md:flex-row gap-6">
+<!-- Avatar Upload -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative group cursor-pointer w-32 h-32 rounded-full overflow-hidden bg-surface-dark border-2 border-dashed border-border-dark hover:border-primary transition-colors flex items-center justify-center">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-60" data-alt="Default avatar silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbPUJcJx0r32tywnfYVUyzBJJhNYST452w23IvgAXsCNGUT6SxYimNmq6Hh92b5Ml7XAA9BSDV02jIk0E8cnAGSIoyU2QcokKpAosYkulM1qn6RKxaGODhi1rjivcggjRTabC0AsjaM4vJksWRk3R0TwzDxUziU_jNR_Y231_3jqA3ZUYFF6Li8e76t3epWgkyuwCUEJyZUQnWkVIxiuUEluhdtldZAPnPPL9o3ZiUOaSf96TZS-BuGnQpGiksRWnELyGZ66Cxaa8"); filter: grayscale(100%);'></div>
+<div class="z-10 bg-black/50 p-2 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-white">camera_alt</span>
+</div>
+</div>
+<span class="text-xs text-text-muted font-medium">Upload Photo</span>
+</div>
+<!-- Name & Title Fields -->
+<div class="flex-1 flex flex-col gap-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Full Name</span>
+<input class="w-full rounded-lg text-white placeholder:text-text-muted border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base transition-all" placeholder="Jane Doe" value=""/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Job Title</span>
+<input class="w-full rounded-lg text-white placeholder:text-text-muted border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base transition-all" placeholder="VP of Product" value=""/>
+</label>
+</div>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">LinkedIn URL</span>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</div>
+<input class="w-full rounded-lg text-white placeholder:text-text-muted border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary h-12 pl-10 pr-4 text-base transition-all" placeholder="https://linkedin.com/in/..." value=""/>
+</div>
+</label>
+</div>
+</div>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium flex justify-between">
+                                Bio
+                                <span class="text-xs text-text-muted font-normal">0/300 chars</span>
+</span>
+<textarea class="w-full rounded-lg text-white placeholder:text-text-muted border border-border-dark bg-surface-dark focus:border-primary focus:ring-1 focus:ring-primary min-h-[120px] p-4 text-base resize-y transition-all" placeholder="Tell founders about your journey, exits, and expertise..."></textarea>
+</label>
+</div>
+<div class="h-px bg-[#293833] w-full"></div>
+<!-- Section 2: Superpowers -->
+<div class="flex flex-col gap-6">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+<span class="flex items-center justify-center size-8 rounded-full bg-surface-dark border border-border-dark text-primary text-sm">2</span>
+                            Your Superpowers
+                        </h3>
+<p class="text-text-muted text-sm -mt-4 pl-10">Select up to 5 areas where you can provide expert guidance.</p>
+<div class="flex flex-wrap gap-3 pl-0 md:pl-10">
+<!-- Selected Tag -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-[#11211c] font-bold text-sm border border-primary hover:bg-opacity-90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                                GTM Strategy
+                                <span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<!-- Unselected Tags -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark text-text-muted text-sm border border-border-dark hover:border-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">monetization_on</span>
+                                Fundraising
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark text-text-muted text-sm border border-border-dark hover:border-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                Product Management
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark text-text-muted text-sm border border-border-dark hover:border-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+                                Hiring &amp; Culture
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark text-text-muted text-sm border border-border-dark hover:border-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+                                Enterprise Sales
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-dark text-text-muted text-sm border border-border-dark hover:border-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+                                Brand &amp; Marketing
+                            </button>
+<!-- Add custom tag -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-transparent text-primary text-sm border border-dashed border-primary/50 hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                Add Custom
+                            </button>
+</div>
+</div>
+<div class="h-px bg-[#293833] w-full"></div>
+<!-- Section 3: Coaching Style -->
+<div class="flex flex-col gap-6">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+<span class="flex items-center justify-center size-8 rounded-full bg-surface-dark border border-border-dark text-primary text-sm">3</span>
+                            Coaching Style
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pl-0 md:pl-10">
+<!-- Card 1: Socratic -->
+<label class="cursor-pointer relative group">
+<input checked="" class="peer sr-only" name="coaching_style" type="radio"/>
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-dark border-2 border-primary h-full transition-all relative overflow-hidden">
+<div class="absolute top-3 right-3 text-primary opacity-100 transition-opacity">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-1">
+<span class="material-symbols-outlined">psychology_alt</span>
+</div>
+<h4 class="text-white font-bold text-lg">Socratic</h4>
+<p class="text-text-muted text-sm leading-relaxed">I ask probing questions to help founders discover their own answers.</p>
+</div>
+</label>
+<!-- Card 2: Directive -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="coaching_style" type="radio"/>
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-dark border border-border-dark hover:border-primary/50 peer-checked:border-primary h-full transition-all relative overflow-hidden">
+<div class="absolute top-3 right-3 text-primary opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="size-10 rounded-lg bg-[#293833] flex items-center justify-center text-white mb-1 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">alt_route</span>
+</div>
+<h4 class="text-white font-bold text-lg">Directive</h4>
+<p class="text-text-muted text-sm leading-relaxed">I provide specific playbooks, frameworks, and direct advice.</p>
+</div>
+</label>
+<!-- Card 3: Connector -->
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="coaching_style" type="radio"/>
+<div class="flex flex-col gap-3 p-5 rounded-xl bg-surface-dark border border-border-dark hover:border-primary/50 peer-checked:border-primary h-full transition-all relative overflow-hidden">
+<div class="absolute top-3 right-3 text-primary opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="size-10 rounded-lg bg-[#293833] flex items-center justify-center text-white mb-1 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h4 class="text-white font-bold text-lg">Connector</h4>
+<p class="text-text-muted text-sm leading-relaxed">I focus on opening doors, making intros, and expanding networks.</p>
+</div>
+</label>
+</div>
+</div>
+<div class="h-px bg-[#293833] w-full"></div>
+<!-- Section 4: Availability -->
+<div class="flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+<span class="flex items-center justify-center size-8 rounded-full bg-surface-dark border border-border-dark text-primary text-sm">4</span>
+                                Availability
+                            </h3>
+</div>
+<div class="pl-0 md:pl-10 flex flex-col gap-6">
+<p class="text-text-muted text-sm -mt-4">How much time can you dedicate to the cohort each week?</p>
+<div class="p-6 bg-surface-dark border border-border-dark rounded-xl flex flex-col gap-6">
+<div class="flex items-center justify-between text-white">
+<span class="text-sm font-medium">Weekly Capacity</span>
+<span class="text-lg font-bold text-primary">2 hours/week</span>
+</div>
+<input class="w-full h-2 bg-border-dark rounded-lg appearance-none cursor-pointer" max="10" min="0" step="1" type="range" value="2"/>
+<div class="flex justify-between text-xs text-text-muted uppercase font-medium tracking-wide">
+<span>Ad-hoc</span>
+<span>5 hrs</span>
+<span>10+ hrs</span>
+</div>
+</div>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-11 h-6 bg-[#293833] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+<span class="text-sm text-white group-hover:text-primary transition-colors">I am open to async document reviews</span>
+</label>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="pt-6 mt-2">
+<button class="w-full h-14 bg-primary hover:bg-[#14b882] text-[#11211c] text-lg font-bold rounded-lg shadow-[0_0_20px_rgba(25,230,162,0.3)] hover:shadow-[0_0_30px_rgba(25,230,162,0.5)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                            Complete Profile
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-text-muted text-sm mt-4">You can update these details later from your settings.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

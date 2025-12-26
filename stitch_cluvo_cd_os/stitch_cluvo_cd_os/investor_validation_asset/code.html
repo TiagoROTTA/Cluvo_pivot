@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investor Validation Asset</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#111815", 
+                        "surface-dark": "#1c2622",
+                        "border-dark": "#293833",
+                        "secondary-text": "#9db8af",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111815; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293833; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c534b; 
+        }
+        
+        /* Audio waveform animation simulation */
+        .waveform-bar {
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+        .waveform-bar:nth-child(odd) { animation-duration: 0.8s; }
+        .waveform-bar:nth-child(2n) { animation-duration: 1.1s; }
+        .waveform-bar:nth-child(3n) { animation-duration: 1.3s; }
+        .waveform-bar:nth-child(4n) { animation-duration: 0.9s; }
+        
+        @keyframes bounce {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+        
+        .paused .waveform-bar {
+            animation-play-state: paused;
+            height: 20%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex w-72 flex-col border-r border-border-dark bg-background-dark h-full shrink-0">
+<div class="p-6 border-b border-border-dark flex items-center gap-3">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">bolt</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-none">Velocity Labs</h1>
+<span class="text-xs text-secondary-text">Series A Memo</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-1">
+<p class="px-3 py-2 text-xs font-bold text-secondary-text uppercase tracking-wider">Sections</p>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-surface-dark text-white group hover:bg-surface-dark/80 transition-colors" href="#executive-summary">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="text-sm font-medium">Executive Summary</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary-text hover:bg-surface-dark hover:text-white transition-colors" href="#proprietary-insight">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-sm font-medium">Proprietary Insight</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary-text hover:bg-surface-dark hover:text-white transition-colors" href="#skeptics-reel">
+<span class="material-symbols-outlined">graphic_eq</span>
+<span class="text-sm font-medium">Skeptic's Reel</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary-text hover:bg-surface-dark hover:text-white transition-colors" href="#learning-velocity">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-sm font-medium">Learning Velocity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary-text hover:bg-surface-dark hover:text-white transition-colors" href="#the-ask">
+<span class="material-symbols-outlined">handshake</span>
+<span class="text-sm font-medium">The Ask</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-dark">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of the lead partner" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZdVuA63tvynjlP-o3_N0od0rg1pxPKOrFfu9u9yMEEg07EhCZWJvU4G90R6gP2ucnzn1ebFCO_yJxlRP4cc0b8afsmDTZGrwsdW9jAVAftNitRM2bMoEL-BSx_j1J4-zWWXT36iJms3Hzh7hU5Z7scK-386eVc29mdM_53_kpb8jgM2riOjXVF3y2qhMKzpUWt23CUd61ZzxQ77_Sznu-cvdZCob7BWQ6SKPSPiGpPGXGeYKIvlTBvYnkKsOur2MRou7bDxruoIs");'></div>
+<div>
+<p class="text-sm font-bold text-white">Sarah Jenkins</p>
+<p class="text-xs text-secondary-text">Lead Partner</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+                    Book Meeting
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-border-dark px-6 py-4 bg-background-dark z-10 sticky top-0">
+<div class="flex items-center gap-2 lg:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-bold">Velocity Labs</span>
+</div>
+<div class="hidden lg:flex items-center gap-2">
+<span class="flex size-2 rounded-full bg-red-500 animate-pulse"></span>
+<h2 class="text-white text-sm font-bold tracking-wide uppercase">Live Deal Memo</h2>
+<span class="ml-2 text-xs text-secondary-text px-2 py-0.5 rounded border border-border-dark">Updated 2h ago</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-9 px-4 bg-surface-dark border border-border-dark text-white text-sm font-bold hover:bg-surface-dark/80 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="hidden sm:inline">Download PDF</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-9 px-4 bg-surface-dark border border-border-dark text-white text-sm font-bold hover:bg-surface-dark/80 transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="hidden sm:inline">Share</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-4 sm:p-8 md:p-12 scroll-smooth">
+<div class="max-w-4xl mx-auto flex flex-col gap-12 pb-20">
+<!-- Section 1: Executive Summary -->
+<section class="flex flex-col gap-6" id="executive-summary">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span class="text-primary font-bold text-sm tracking-widest uppercase">Validated</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+                                Validation Status: <span class="text-primary">Verified</span>
+</h2>
+<p class="text-secondary-text text-lg max-w-2xl">
+                                We've moved beyond theoretical PMF. Over the last 12 months, we rigorously tested 142 discrete hypotheses to isolate the core value driver.
+                            </p>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-6 rounded-xl border border-border-dark bg-surface-dark/50">
+<p class="text-secondary-text text-sm font-medium mb-1">Hypotheses Tested</p>
+<p class="text-3xl font-bold text-white">142</p>
+<div class="w-full bg-border-dark h-1 mt-4 rounded-full overflow-hidden">
+<div class="bg-white h-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="p-6 rounded-xl border border-border-dark bg-surface-dark/50">
+<p class="text-secondary-text text-sm font-medium mb-1">Kill Rate (Invalidated)</p>
+<p class="text-3xl font-bold text-white">68%</p>
+<div class="w-full bg-border-dark h-1 mt-4 rounded-full overflow-hidden">
+<div class="bg-red-400 h-full" style="width: 68%"></div>
+</div>
+</div>
+<div class="p-6 rounded-xl border border-primary/30 bg-primary/5">
+<p class="text-primary text-sm font-medium mb-1">Keep Rate (Validated)</p>
+<p class="text-3xl font-bold text-primary">32%</p>
+<div class="w-full bg-border-dark h-1 mt-4 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 32%"></div>
+</div>
+</div>
+</div>
+<!-- Mini Chart Section -->
+<div class="p-6 rounded-xl border border-border-dark bg-surface-dark">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-white font-bold text-lg">Validation Velocity</p>
+<p class="text-secondary-text text-sm">Tests run per month</p>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-xl">+12%</p>
+<p class="text-secondary-text text-xs">MoM Increase</p>
+</div>
+</div>
+<!-- CSS-only Bar Chart Visualization -->
+<div class="flex items-end gap-2 h-32 pt-4 border-t border-border-dark/50">
+<div class="flex-1 bg-border-dark rounded-t-sm h-[30%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">12</span></div>
+<div class="flex-1 bg-border-dark rounded-t-sm h-[45%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">18</span></div>
+<div class="flex-1 bg-border-dark rounded-t-sm h-[40%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">15</span></div>
+<div class="flex-1 bg-border-dark rounded-t-sm h-[60%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">24</span></div>
+<div class="flex-1 bg-border-dark rounded-t-sm h-[55%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">22</span></div>
+<div class="flex-1 bg-border-dark rounded-t-sm h-[75%] hover:bg-secondary-text transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">30</span></div>
+<div class="flex-1 bg-primary/80 rounded-t-sm h-[90%] hover:bg-primary transition-all relative group"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">36</span></div>
+</div>
+<div class="flex justify-between mt-2 text-xs text-secondary-text">
+<span>Jan</span>
+<span>Jul</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Proprietary Insight -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="proprietary-insight">
+<div class="border-l-2 border-primary pl-4">
+<h3 class="text-2xl font-bold text-white">The Proprietary Insight</h3>
+</div>
+<div class="grid lg:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-border-dark">
+<!-- Left: The World Thinks -->
+<div class="bg-surface-dark p-8 flex flex-col justify-center gap-4 border-b lg:border-b-0 lg:border-r border-border-dark">
+<p class="text-sm font-bold text-secondary-text uppercase tracking-wider">The Consensus</p>
+<h4 class="text-2xl md:text-3xl font-medium text-gray-400 leading-snug">
+                                    "Enterprise teams want more features to manage complex workflows."
+                                </h4>
+</div>
+<!-- Right: But We Learned -->
+<div class="bg-surface-dark p-8 flex flex-col justify-center gap-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5"></div>
+<p class="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                                    Our Discovery
+                                </p>
+<h4 class="text-2xl md:text-3xl font-bold text-white leading-snug">
+                                    "They don't want management features. They want <span class="text-primary bg-primary/10 px-1 rounded">automated omission</span> of busy work."
+                                </h4>
+</div>
+</div>
+<!-- Embedded Audio Card -->
+<div class="bg-[#191f1c] border border-border-dark rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4 shadow-lg">
+<button class="size-12 flex-shrink-0 rounded-full bg-primary flex items-center justify-center text-background-dark hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px] font-bold">play_arrow</span>
+</button>
+<div class="flex-1 w-full">
+<p class="text-xs text-secondary-text font-bold uppercase mb-1">The Proof: Customer Interview #84</p>
+<p class="text-sm text-white font-medium">"I would literally pay double to remove these three buttons..."</p>
+</div>
+<div class="flex items-center gap-1 h-8 w-full sm:w-48 justify-center opacity-70">
+<!-- Waveform Bars -->
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary/50 waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary/30 waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary/20 waveform-bar rounded-full"></div>
+<div class="w-1 bg-primary/20 waveform-bar rounded-full"></div>
+</div>
+<span class="text-xs text-secondary-text font-mono">0:42</span>
+</div>
+</section>
+<!-- Section 3: The Skeptic's Reel -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="skeptics-reel">
+<div class="flex items-center justify-between">
+<div class="border-l-2 border-primary pl-4">
+<h3 class="text-2xl font-bold text-white">The Skeptic's Reel</h3>
+</div>
+<span class="text-xs text-secondary-text hidden sm:block">Raw feedback from lost deals</span>
+</div>
+<div class="bg-surface-dark rounded-2xl border border-border-dark overflow-hidden">
+<!-- Playlist Header -->
+<div class="bg-black/20 p-4 border-b border-border-dark flex justify-between items-center">
+<span class="text-sm font-bold text-secondary-text uppercase">Objection Playlist</span>
+<span class="text-xs text-secondary-text">3 Clips • 4m 12s</span>
+</div>
+<!-- Playlist Items -->
+<div class="divide-y divide-border-dark">
+<!-- Item 1 -->
+<div class="p-4 flex items-start gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="mt-1 size-8 rounded-full border border-border-dark flex items-center justify-center text-secondary-text group-hover:border-primary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</div>
+<div class="flex-1">
+<h5 class="text-white font-bold text-base">"The onboarding is too heavy for my team."</h5>
+<p class="text-secondary-text text-sm mt-1">CTO @ FinTech Unicorn • <span class="text-red-400">Deal Lost</span></p>
+<div class="mt-3 p-3 bg-black/40 rounded border-l-2 border-red-400">
+<p class="text-xs text-gray-400 italic">"We loved the engine, but we can't spare 2 weeks for integration. If it was API-first, we'd sign today."</p>
+</div>
+</div>
+<span class="text-xs text-secondary-text mt-2 font-mono">1:45</span>
+</div>
+<!-- Item 2 -->
+<div class="p-4 flex items-start gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="mt-1 size-8 rounded-full border border-border-dark flex items-center justify-center text-secondary-text group-hover:border-primary group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</div>
+<div class="flex-1">
+<h5 class="text-white font-bold text-base">"Why isn't this compliant with SOC2?"</h5>
+<p class="text-secondary-text text-sm mt-1">VP Eng @ HealthTech • <span class="text-red-400">Deal Paused</span></p>
+</div>
+<span class="text-xs text-secondary-text mt-2 font-mono">0:58</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Learning Velocity -->
+<section class="flex flex-col gap-6 scroll-mt-24" id="learning-velocity">
+<div class="border-l-2 border-primary pl-4">
+<h3 class="text-2xl font-bold text-white">Learning Velocity</h3>
+</div>
+<div class="grid lg:grid-cols-3 gap-6">
+<!-- Chart Area -->
+<div class="lg:col-span-2 p-6 rounded-2xl border border-border-dark bg-surface-dark">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-bold text-lg text-white">Insights per Week</h4>
+<div class="flex items-center gap-2 text-sm text-secondary-text">
+<span class="size-3 rounded-full bg-primary"></span>
+<span>High Impact</span>
+</div>
+</div>
+<!-- SVG Line Chart -->
+<div class="relative h-64 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 150">
+<!-- Grid Lines -->
+<line stroke="#293833" stroke-width="1" x1="0" x2="400" y1="150" y2="150"></line>
+<line stroke="#293833" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="400" y1="100" y2="100"></line>
+<line stroke="#293833" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="400" y1="50" y2="50"></line>
+<!-- The Line -->
+<path d="M0,140 C50,130 80,100 120,110 C160,120 180,60 220,50 C260,40 300,60 340,30 C370,10 390,5 400,0" fill="none" stroke="#19e6a2" stroke-linecap="round" stroke-width="3"></path>
+<!-- Fill gradient under line -->
+<defs>
+<lineargradient id="gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#19e6a2;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#19e6a2;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,140 C50,130 80,100 120,110 C160,120 180,60 220,50 C260,40 300,60 340,30 C370,10 390,5 400,0 V150 H0 Z" fill="url(#gradient)"></path>
+<!-- Annotations dots -->
+<circle cx="220" cy="50" fill="#111815" r="4" stroke="#fff" stroke-width="2"></circle>
+</svg>
+<!-- Tooltip annotation -->
+<div class="absolute top-[25%] left-[55%] -translate-x-1/2 bg-surface-dark border border-border-dark px-2 py-1 rounded text-xs text-white shadow-xl">
+                                        Pivot to B2B
+                                    </div>
+</div>
+<div class="flex justify-between text-xs text-secondary-text mt-4">
+<span>Q1 Start</span>
+<span>Q2</span>
+<span>Q3</span>
+<span>Today</span>
+</div>
+</div>
+<!-- Pivot Log -->
+<div class="lg:col-span-1 p-6 rounded-2xl border border-border-dark bg-surface-dark flex flex-col">
+<h4 class="font-bold text-lg text-white mb-6">Pivot Log</h4>
+<div class="flex-1 relative pl-4 border-l-2 border-border-dark space-y-8">
+<!-- Event 1 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 size-3 rounded-full bg-primary ring-4 ring-background-dark"></div>
+<p class="text-xs text-secondary-text mb-1">Oct 12, 2023</p>
+<p class="text-sm text-white font-medium">Shifted from B2C App to API-first model.</p>
+</div>
+<!-- Event 2 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 size-3 rounded-full bg-secondary-text ring-4 ring-background-dark"></div>
+<p class="text-xs text-secondary-text mb-1">Aug 04, 2023</p>
+<p class="text-sm text-white font-medium">Dropped "Social Features" to focus on automation.</p>
+</div>
+<!-- Event 3 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 size-3 rounded-full bg-secondary-text ring-4 ring-background-dark"></div>
+<p class="text-xs text-secondary-text mb-1">Jun 15, 2023</p>
+<p class="text-sm text-white font-medium">Initial Launch (Alpha).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: The Ask -->
+<section class="scroll-mt-24 pt-8" id="the-ask">
+<div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-surface-dark to-black border border-border-dark">
+<!-- Background decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="relative p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center justify-between">
+<div class="flex flex-col gap-6 max-w-xl">
+<h2 class="text-3xl md:text-4xl font-bold text-white">Ready to accelerate?</h2>
+<div class="flex flex-wrap gap-8">
+<div>
+<p class="text-secondary-text text-sm uppercase tracking-wide">Raising</p>
+<p class="text-2xl font-bold text-white">$2.5M <span class="text-lg font-normal text-secondary-text">Seed</span></p>
+</div>
+<div>
+<p class="text-secondary-text text-sm uppercase tracking-wide">Runway</p>
+<p class="text-2xl font-bold text-white">18 <span class="text-lg font-normal text-secondary-text">Months</span></p>
+</div>
+<div>
+<p class="text-secondary-text text-sm uppercase tracking-wide">Committed</p>
+<p class="text-2xl font-bold text-primary">40%</p>
+</div>
+</div>
+<p class="text-secondary-text">
+                                        We are looking for strategic partners who understand the API economy. The round is closing fast.
+                                    </p>
+</div>
+<div class="flex flex-col gap-4 w-full md:w-auto">
+<button class="w-full md:w-64 py-4 px-6 rounded-xl bg-primary hover:bg-primary/90 text-background-dark font-bold text-lg shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_month</span>
+                                        Book Partner Meeting
+                                    </button>
+<button class="w-full md:w-64 py-4 px-6 rounded-xl border border-border-dark hover:bg-white/5 text-white font-bold text-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">mail</span>
+                                        Email Founders
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="text-center text-secondary-text text-sm pt-8 pb-4">
+<p>© 2024 Velocity Labs Inc. Confidential.</p>
+</footer>
+</div>
+</div>
+</main>
+</div>
+</body></html>

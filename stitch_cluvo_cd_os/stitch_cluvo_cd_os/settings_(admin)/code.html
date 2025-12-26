@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Settings - Accelerator</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211c",
+                        "surface-dark": "#1c2623",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+        }
+        input[type=range]:focus {
+            outline: none; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-x-hidden transition-colors duration-200">
+<div class="relative flex h-screen w-full overflow-hidden">
+<!-- Side Navigation -->
+<aside class="flex w-64 flex-col border-r border-[#e0e0e0] dark:border-[#293833] bg-background-light dark:bg-background-dark hidden md:flex shrink-0">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<!-- Profile/Workspace Header -->
+<div class="flex gap-3 items-center mb-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0 shadow-sm" data-alt="Abstract geometric avatar representing a workspace" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_HasPIeaKBfFkRw0M4QGPn8MSfeUWQY6QJ3A0Ujk-Thd4fKp1PgfSDJbGFOb1akyP8JpGL-kfZfyV_ncDfBprnIV3W1fi_PO4K9Y36WSfVggzqg-L397yIoxFCGThqknl937vz7l0nujqRlnT6ezWR58WIc3gtC6rSScOXaNmhBH-zFrOLs1WiPYhw9ZdSuStZyMiZy2PSfCV4BLgjpniRRWeojq4HQSYNJUsD2wyXvN5hmnBmR9MdOWaSAgcDbXL37C9p5KDO7I");'></div>
+<div class="flex flex-col min-w-0">
+<h1 class="text-base font-bold leading-normal truncate text-[#111418] dark:text-white">Accelerator</h1>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm font-normal leading-normal truncate">Admin Workspace</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#111418] dark:text-white group-hover:text-primary">dashboard</span>
+<p class="text-[#111418] dark:text-white text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#111418] dark:text-white group-hover:text-primary">videocam</span>
+<p class="text-[#111418] dark:text-white text-sm font-medium leading-normal">Meetings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#111418] dark:text-white group-hover:text-primary">lightbulb</span>
+<p class="text-[#111418] dark:text-white text-sm font-medium leading-normal">Hypotheses</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#111418] dark:text-white group-hover:text-primary">folder_open</span>
+<p class="text-[#111418] dark:text-white text-sm font-medium leading-normal">Evidence</p>
+</a>
+<!-- Active State: Settings -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-[#293833]" href="#">
+<span class="material-symbols-outlined text-primary dark:text-primary fill-1">settings</span>
+<p class="text-[#111418] dark:text-white text-sm font-bold leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[#637588] dark:text-[#9db8af]">help</span>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm font-medium">Help &amp; Support</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 h-full overflow-y-auto bg-background-light dark:bg-background-dark scroll-smooth">
+<div class="flex flex-col max-w-[1200px] mx-auto w-full">
+<!-- Page Header -->
+<header class="flex flex-wrap justify-between gap-3 px-6 py-8 md:px-10">
+<div class="flex min-w-72 flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-[#637588] dark:text-[#9db8af] mb-1">
+<span>Admin</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-[#111418] dark:text-white font-medium">Configuration</span>
+</div>
+<h1 class="text-[#111418] dark:text-white tracking-tight text-[32px] font-bold leading-tight">Settings</h1>
+<p class="text-[#637588] dark:text-[#9db8af] text-base font-normal leading-normal max-w-2xl">
+                            Configure integrations, manage your founding team, and tune the strictness of the AI analysis engine.
+                        </p>
+</div>
+<div class="flex items-end">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                            Save Changes
+                        </button>
+</div>
+</header>
+<div class="px-6 md:px-10 flex flex-col gap-10 pb-20">
+<!-- Section: Integrations -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Integrations</h2>
+<button class="text-primary text-sm font-medium hover:underline">View all apps</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Card: Zoom -->
+<div class="flex flex-col justify-between gap-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e0e0e0] dark:border-[#293833] p-5 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-4">
+<div class="bg-center bg-no-repeat bg-contain rounded-lg size-12 bg-white p-1" data-alt="Zoom logo icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2HXzyPIiW9dzyu_CkrxxC4Pq13Y7qI3Oj4EMlosFG_tzkHaTgUFC06OXMjcuKlMo0Zhx5cOOvjfkfsizUHt5KmGufnedD-pd8KeryToslInMvDVqhps1JOPT7tXVppuvS9wu1uTTo39CLtcFvXsq4HZF0fF59edbZPY-ojcTzYSael-uaB_m36C3a-oKOJNJ5SzfK87V0kkhbfTMD529Di8EbB3UKzdffECVYgoIZMb7YkAX1fui_UTp_eK_4hzIJmvK9jZ42EAs");'></div>
+<span class="flex h-6 items-center justify-center rounded-full bg-red-500/10 px-2 text-xs font-medium text-red-500">Disconnected</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Zoom</p>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm font-normal leading-relaxed">Automatically import and analyze meeting recordings from your cloud.</p>
+</div>
+<div class="mt-2">
+<button class="flex w-full cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-[#111418] dark:bg-[#293833] hover:bg-primary hover:text-background-dark text-white text-sm font-medium transition-colors">
+                                        Connect
+                                    </button>
+</div>
+</div>
+<!-- Card: Google Drive -->
+<div class="flex flex-col justify-between gap-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e0e0e0] dark:border-[#293833] p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 p-5">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat bg-contain rounded-lg size-12 bg-white p-1 border border-gray-100" data-alt="Google Drive logo icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzOZbSGW7hBntwlE0EbcyRnq413T_07SgztOy9FfNzXcRlnNdGe-LxHIzFLfnrz7ccVK5YHtMzdiUhU1u3FRv7g9zvDBWsQMaV7nuxbGD9T9CrzmGK9tV8nFAklKmEE8PdZ1akZxr_6GiiINcLByM8AJ6irtP1HylmF6vFwCG6ZAMznik8XyfumJD0fI2Tfpb3vwm_L7IiltxM3gMPy9TonClpuoHV30jIcrZX__0Nan9EczUDzHPttoto2o29zvMXpS4qHLHAjRE");'></div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Google Drive</p>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm font-normal leading-relaxed">Sync your evidence locker with a dedicated Drive folder.</p>
+</div>
+<div class="mt-2 flex gap-2">
+<button class="flex flex-1 cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary/10 text-primary border border-primary/20 text-sm font-medium">
+                                        Configure
+                                    </button>
+</div>
+</div>
+<!-- Card: Slack -->
+<div class="flex flex-col justify-between gap-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e0e0e0] dark:border-[#293833] p-5 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between gap-4">
+<div class="bg-center bg-no-repeat bg-contain rounded-lg size-12 bg-white p-1" data-alt="Slack logo icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBk5gxdaR8uEam95gkwmcj6UCXdODY56aHYpchEwvWmHgVSukomrI9bLZzqzCXqLWXBOmdwmA1wozXHSEV6h9hfw0kbdyfps3DN5RD9o9GD1pViSbY44wGgtIhSi8M9a_bDfn6HMWr8WUQb61GYmZY4QdIUhV6DSWywzDQqTz2V5rhS4sVsqemxK6S4AD6qvryC_IT1rjNhjXwA26pnZhoPBeXzacQZWZ1oKsA6jN4Va5ceSUKVqSKfCDQNCRzQP1c3wxmXg6-eCMQ");'></div>
+<span class="flex h-6 items-center justify-center rounded-full bg-green-500/10 px-2 text-xs font-medium text-green-500">Active</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Slack</p>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm font-normal leading-relaxed">Receive daily digest notifications and alerts in your team channel.</p>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+<span class="ms-3 text-sm font-medium text-[#637588] dark:text-[#9db8af]">Enabled</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Team Management -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Team</h2>
+</div>
+<div class="overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e0e0e0] dark:border-[#293833] shadow-sm">
+<div class="px-6 py-4 border-b border-[#e0e0e0] dark:border-[#293833] flex justify-between items-center bg-gray-50/50 dark:bg-white/[0.02]">
+<h3 class="text-sm font-bold uppercase tracking-wider text-[#637588] dark:text-[#9db8af]">Active Members</h3>
+<button class="flex items-center gap-2 text-sm font-bold text-primary hover:text-primary/80 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Invite Co-founder
+                                </button>
+</div>
+<!-- Table Row 1 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 border-b border-[#e0e0e0] dark:border-[#293833] hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10" data-alt="Portrait of Sarah Jenkins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgzM0vmpb-olTy-JNKojembovBuforKAs9z0janrskR29sDU8OYkwpZYF4yLJ7xQkSPfKEXVj8E-Td8AoQSJm-huea-lTIs3ls5Twwt4xqnlU2GvCJ9dvwuQ9CqEeMnVVcFCT2OekHhR5x_7LSo9bbbIN03vqRFWI392Nl4dekp2aOGemZNUfjhbdv-ESWPIEZGfq1a50J8QJ-GR7i2fwWVA_nOXJlH23ZGqnM5g001NKG842GNQPWgJbhHJBi8OJstqw5F1g5weE");'></div>
+<div class="flex flex-col">
+<p class="text-[#111418] dark:text-white text-sm font-bold">Sarah Jenkins</p>
+<p class="text-[#637588] dark:text-[#9db8af] text-xs">sarah@accelerator.io</p>
+</div>
+</div>
+<div class="flex items-center gap-6 md:gap-12 pl-14 md:pl-0">
+<div class="flex flex-col">
+<span class="text-xs text-[#637588] dark:text-[#9db8af] mb-1">Role</span>
+<span class="text-sm font-medium text-[#111418] dark:text-white">Admin</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-[#637588] dark:text-[#9db8af] mb-1">Status</span>
+<span class="inline-flex items-center gap-1.5 rounded text-xs font-medium text-green-500">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                            Active
+                                        </span>
+</div>
+<button class="text-[#637588] hover:text-[#111418] dark:hover:text-white ml-auto">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Table Row 2 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10" data-alt="Portrait of Michael Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHDN-UoIki2O7Vqkrg24e_gGDXou7yhOVEzWrPmU-gHZG-qrw0SOczBhJKdZG-Oe2pss5bql95-iqeob1fqzkONSbf0mYTP1WqEcXQ8N1F6rqKQwdL5l7hzjjyxhLEpR-W0WIIPuVbNGzy51yk5jtDwTJpRSVrUwu3YnuZDHYshXnHcpjMjAsUF7LVTDA3HAAugbI19zPudwQnpCrJ4zz2P1k8Img0wy12jA5FvqFnq94zF3F3o9KYTg2LCwAlFbgUa29lAIPbpR8");'></div>
+<div class="flex flex-col">
+<p class="text-[#111418] dark:text-white text-sm font-bold">Michael Chen</p>
+<p class="text-[#637588] dark:text-[#9db8af] text-xs">michael@accelerator.io</p>
+</div>
+</div>
+<div class="flex items-center gap-6 md:gap-12 pl-14 md:pl-0">
+<div class="flex flex-col">
+<span class="text-xs text-[#637588] dark:text-[#9db8af] mb-1">Role</span>
+<span class="text-sm font-medium text-[#111418] dark:text-white">Editor</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-[#637588] dark:text-[#9db8af] mb-1">Status</span>
+<span class="inline-flex items-center gap-1.5 rounded text-xs font-medium text-amber-500">
+<span class="size-1.5 rounded-full bg-amber-500"></span>
+                                            Invited
+                                        </span>
+</div>
+<button class="text-[#637588] hover:text-[#111418] dark:hover:text-white ml-auto">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Bias Sensitivity -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">AI Configuration</h2>
+</div>
+<div class="rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e0e0e0] dark:border-[#293833] p-6 shadow-sm">
+<div class="flex flex-col md:flex-row gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Bias Sensitivity</h3>
+</div>
+<p class="text-[#637588] dark:text-[#9db8af] text-sm leading-relaxed mb-4">
+                                        Adjust how strictly the AI flags leading questions and 'Mom Test' violations during interview analysis. 
+                                        Stricter settings help eliminate false positives but may flag neutral clarifying questions.
+                                    </p>
+<div class="bg-primary/10 rounded-lg p-3 border border-primary/20">
+<p class="text-xs text-primary font-medium flex gap-2 items-start">
+<span class="material-symbols-outlined text-[16px] shrink-0">info</span>
+                                            Current Setting: Balanced. Good for general discovery interviews.
+                                        </p>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center px-2 md:px-6 py-4">
+<div class="relative w-full h-12 flex items-center">
+<!-- Custom styled range slider -->
+<input class="w-full h-2 bg-gray-200 dark:bg-[#111815] rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="50"/>
+<!-- Visual markers -->
+<div class="absolute left-0 bottom-[-24px] text-xs font-medium text-[#637588] dark:text-[#9db8af]">Lenient</div>
+<div class="absolute right-0 bottom-[-24px] text-xs font-medium text-[#637588] dark:text-[#9db8af]">Strict</div>
+<div class="absolute left-1/2 -translate-x-1/2 bottom-[-24px] text-xs font-bold text-[#111418] dark:text-white">Balanced</div>
+</div>
+<!-- Scale ticks -->
+<div class="flex justify-between w-full px-1 mt-2">
+<div class="w-px h-2 bg-gray-300 dark:bg-[#293833]"></div>
+<div class="w-px h-2 bg-gray-300 dark:bg-[#293833]"></div>
+<div class="w-px h-2 bg-primary"></div> <!-- Center tick -->
+<div class="w-px h-2 bg-gray-300 dark:bg-[#293833]"></div>
+<div class="w-px h-2 bg-gray-300 dark:bg-[#293833]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

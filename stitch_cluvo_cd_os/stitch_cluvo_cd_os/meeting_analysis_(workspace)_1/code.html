@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meeting Analysis - AccelWorkspace</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211c",
+                        "surface-dark": "#1E293B",
+                        "surface-darker": "#0F172A",
+                        "danger": "#FF5A5F",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293833;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c534b;
+        }
+        
+        .waveform-bar {
+            width: 4px;
+            border-radius: 2px;
+            margin-right: 2px;
+            transition: height 0.2s;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen overflow-hidden flex selection:bg-primary selection:text-surface-darker">
+<!-- Sidebar Navigation -->
+<aside class="w-64 hidden md:flex flex-col border-r border-[#293833] bg-[#111815] h-full shrink-0 z-20">
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-[#293833]" data-alt="Abstract geometric logo in green and black" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADMRt0AF8jv-EoJHFE6CNVp_xMlzx9rnXWgKB8jQQnqgxI2vtZufVDqElg4LvY-hrhfPzuhRRwf1QKm4MqsfVkG_1Zip91mBjY4Cfc8KoI1X0TWlfWsob8I5zLy9cHzIR1mIEdQcOUkCKdTToWh2kEunUn2tgnMW4jVRCyWonirJcwoLiq3A_KazCDjhw1IRMOFwhIaJpOweMgeRfVvMQKljsrgqIfKfcw7-FqxgZFERB6961MmGUFWyPZh_tZDtJRt2elqMt9low");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">AccelWorkspace</h1>
+<p class="text-[#9db8af] text-xs font-normal leading-normal">Batch W24</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9db8af] hover:bg-[#293833] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db8af] group-hover:text-white" style="font-size: 20px;">show_chart</span>
+<span class="text-sm font-medium">Velocity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-primary fill-1" style="font-size: 20px;">videocam</span>
+<span class="text-sm font-bold">Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9db8af] hover:bg-[#293833] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db8af] group-hover:text-white" style="font-size: 20px;">lightbulb</span>
+<span class="text-sm font-medium">Assumptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9db8af] hover:bg-[#293833] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db8af] group-hover:text-white" style="font-size: 20px;">folder_open</span>
+<span class="text-sm font-medium">Evidence</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9db8af] hover:bg-[#293833] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db8af] group-hover:text-white" style="font-size: 20px;">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-[#293833]">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8" data-alt="User avatar of a smiling woman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYrGzZBrOsf3r2JVu3FVJzVYwmzMAgjyqSm_1CsXfDqDyNUFJ6D9O_VXrfEq_XvIRHvSN5xHs9l7PoW-TR5OqlQKotQrw6eLbs6ErCVpXHXZGHYEvAL-WxbWOyi1QTEpTsv0p4HBS09uuUEe8R_YocgSzFzZDv79VEilUYdUWgPsnmr6kpFakhXKpmH8-IAA4yAIDoHexkHtdkfIbf_-q7NzVecxtgDtVkThE9tAJBB3KIDzZNZrxBO6QEfPuTVXKv8K0C19HOhFo");'></div>
+<div>
+<p class="text-sm font-medium text-white">Sarah Jenkins</p>
+<p class="text-xs text-[#9db8af]">Lead Mentor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-[#293833] px-6 py-3 bg-[#111815] shrink-0 z-10">
+<div class="flex items-center gap-4 text-white">
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2 text-[#9db8af] text-xs font-medium">
+<span>Workspace</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span>Batch W24</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-white">Meeting #42</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight flex items-center gap-2">
+                        Interview: Alex Smith (Founder)
+                        <span class="px-2 py-0.5 bg-[#293833] rounded text-[10px] text-[#9db8af] font-medium tracking-wide uppercase">Recorded Oct 24</span>
+</h2>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#293833] hover:bg-[#3c534b] text-white text-sm font-bold transition-colors">
+                    Export
+                </button>
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-opacity-90 text-[#111815] text-sm font-bold transition-colors">
+                    Share Analysis
+                </button>
+</div>
+</header>
+<!-- Scrollable Workspace -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden">
+<div class="max-w-[1600px] mx-auto w-full flex flex-col h-full">
+<!-- Sticky Scorecard Header -->
+<div class="sticky top-0 z-10 bg-[#111815]/95 backdrop-blur-md border-b border-[#293833] px-6 py-4">
+<div class="flex flex-wrap gap-4 items-center justify-between">
+<div class="flex gap-6 items-center">
+<div class="flex flex-col">
+<span class="text-[#9db8af] text-xs font-medium uppercase tracking-wider mb-1">Mom Test Score</span>
+<div class="flex items-end gap-2">
+<span class="text-white text-3xl font-extrabold leading-none tracking-tight">78</span>
+<span class="text-[#9db8af] text-sm font-medium mb-1">/ 100</span>
+</div>
+</div>
+<div class="h-10 w-px bg-[#293833]"></div>
+<div class="flex flex-col min-w-[200px]">
+<span class="text-[#9db8af] text-xs font-medium uppercase tracking-wider mb-2 flex justify-between">
+<span>Talk Ratio</span>
+<span class="text-white">20% / 80%</span>
+</span>
+<div class="h-2 w-full bg-[#293833] rounded-full overflow-hidden flex">
+<div class="bg-[#9db8af] h-full" style="width: 20%"></div>
+<div class="bg-primary h-full" style="width: 80%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-[#9db8af] mt-1">
+<span>Founder</span>
+<span>User</span>
+</div>
+</div>
+<div class="h-10 w-px bg-[#293833]"></div>
+<div class="flex flex-col">
+<span class="text-[#9db8af] text-xs font-medium uppercase tracking-wider mb-1">Quality Signals</span>
+<div class="flex gap-3">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-danger/10 border border-danger/20 rounded text-danger text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                        4 Violations
+                                    </div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-primary/10 border border-primary/20 rounded text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">lightbulb</span>
+                                        7 Insights
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0">
+<!-- LEFT COLUMN: Signal Track (Video/Waveform + Transcript) -->
+<div class="lg:col-span-8 p-6 border-r border-[#293833] space-y-6">
+<!-- Video Player Placeholder -->
+<div class="aspect-video w-full bg-black rounded-xl border border-[#293833] relative group overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<button class="size-16 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black hover:border-primary transition-all duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl ml-1 fill-1">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 right-4 z-20">
+<div class="flex justify-between text-xs text-white font-mono mb-2">
+<span>04:12</span>
+<span>14:30</span>
+</div>
+<!-- Waveform Visualization -->
+<div class="h-12 w-full flex items-end gap-[2px] relative cursor-pointer group/waveform">
+<!-- Markers on top of waveform -->
+<div class="absolute top-0 left-[28%] -mt-1.5 z-30 group/marker">
+<div class="size-3 bg-danger rounded-full ring-4 ring-[#111815] cursor-pointer hover:scale-125 transition-transform"></div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-surface-dark border border-danger/30 text-white text-xs rounded opacity-0 group-hover/marker:opacity-100 whitespace-nowrap pointer-events-none transition-opacity">
+                                            Leading Question
+                                        </div>
+</div>
+<div class="absolute top-0 left-[62%] -mt-1.5 z-30 group/marker">
+<div class="size-3 bg-primary rounded-full ring-4 ring-[#111815] cursor-pointer hover:scale-125 transition-transform"></div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-surface-dark border border-primary/30 text-white text-xs rounded opacity-0 group-hover/marker:opacity-100 whitespace-nowrap pointer-events-none transition-opacity">
+                                            Price Validation
+                                        </div>
+</div>
+<!-- Generated Bars -->
+<div class="bg-primary/50 w-1 rounded-sm h-[40%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[60%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[30%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[80%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[50%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[20%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[45%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[70%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[90%]"></div>
+<div class="bg-primary/50 w-1 rounded-sm h-[60%]"></div>
+<!-- Active/Played section (brighter) -->
+<div class="bg-primary w-1 rounded-sm h-[40%]"></div>
+<div class="bg-primary w-1 rounded-sm h-[70%]"></div>
+<div class="bg-primary w-1 rounded-sm h-[50%]"></div>
+<div class="bg-primary w-1 rounded-sm h-[85%]"></div>
+<div class="bg-primary w-1 rounded-sm h-[30%]"></div>
+<!-- Playhead -->
+<div class="absolute left-[28%] h-full w-[2px] bg-white z-20"></div>
+<!-- Unplayed (darker) -->
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[25%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[55%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[80%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[20%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[30%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[75%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[50%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[25%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[55%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[80%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[20%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[30%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[75%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[50%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[25%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[55%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[80%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[40%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[20%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[60%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[30%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[75%]"></div>
+<div class="bg-[#293833] w-1 rounded-sm h-[50%]"></div>
+</div>
+</div>
+<img class="w-full h-full object-cover opacity-60" data-alt="Video call screenshot of two people talking in an office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDCt-4D0CY4EOFgMY9l-HYnPZ9m3Ah26svoFrsaNkYoSP7-i39OeS_juHmusWJlediQv-csYMHd11QzQ_-h5uLz0ZZCYdY3xQ5kFZ2a9smj4EDYX2rz-XJKNSZKCRMSvSsgATWBssw7HD-kISsjGPZq_6oK5ixxN_LK_P2hgeemmjK4DJAhLYIhJX1j_yKzyKFVhoVZEgZvcOglUghL0cCf9IeR8ZTDgHChAAsryV1yQqwnQkHzb5aaNtzqzE8wrV1ky80atCfum0"/>
+</div>
+<!-- Transcript -->
+<div class="space-y-4">
+<h3 class="text-white text-lg font-bold">Transcript</h3>
+<!-- Transcript Item: Normal -->
+<div class="flex gap-4 group">
+<div class="w-12 pt-1 flex flex-col items-end gap-1 shrink-0">
+<span class="text-[#9db8af] text-xs font-mono">04:05</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-base leading-relaxed text-opacity-80">
+<span class="font-bold text-primary text-xs uppercase mr-2 tracking-wider">Alex (Founder)</span>
+                                        So, moving on to the next topic. I noticed you mentioned having trouble with receipts.
+                                    </p>
+</div>
+</div>
+<!-- Transcript Item: Violation (Highlighted) -->
+<div class="flex gap-4 group bg-danger/5 -mx-4 px-4 py-3 rounded-lg border border-transparent hover:border-danger/20 transition-all">
+<div class="w-12 pt-1 flex flex-col items-end gap-1 shrink-0">
+<span class="text-danger text-xs font-bold font-mono">04:12</span>
+<span class="material-symbols-outlined text-danger text-[16px]">warning</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-base leading-relaxed">
+<span class="font-bold text-danger text-xs uppercase mr-2 tracking-wider">Alex (Founder)</span>
+                                        Would you say this is a huge problem for your team right now? Like, is it costing you a lot of money?
+                                    </p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-xs text-danger font-medium bg-danger/10 px-2 py-0.5 rounded">Leading Question</span>
+</div>
+</div>
+</div>
+<!-- Transcript Item: Insight (Highlighted) -->
+<div class="flex gap-4 group bg-primary/5 -mx-4 px-4 py-3 rounded-lg border border-transparent hover:border-primary/20 transition-all">
+<div class="w-12 pt-1 flex flex-col items-end gap-1 shrink-0">
+<span class="text-primary text-xs font-bold font-mono">04:30</span>
+<span class="material-symbols-outlined text-primary text-[16px] fill-1">bookmark</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-base leading-relaxed">
+<span class="font-bold text-[#9db8af] text-xs uppercase mr-2 tracking-wider">Customer</span>
+                                        Actually, yeah. We currently pay about $500 a month to a freelancer just to sort through the physical receipts manually. It's a mess.
+                                    </p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-xs text-primary font-bold bg-primary/10 px-2 py-0.5 rounded">Insight: Willingness to Pay</span>
+</div>
+</div>
+</div>
+<!-- Transcript Item: Normal -->
+<div class="flex gap-4 group">
+<div class="w-12 pt-1 flex flex-col items-end gap-1 shrink-0">
+<span class="text-[#9db8af] text-xs font-mono">04:45</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-base leading-relaxed text-opacity-80">
+<span class="font-bold text-primary text-xs uppercase mr-2 tracking-wider">Alex (Founder)</span>
+                                        Wow, $500? That's more than I expected. How long has this been going on?
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: AI Debrief & Resolution -->
+<div class="lg:col-span-4 bg-[#111815] flex flex-col h-full border-l border-none lg:border-l border-[#293833]">
+<div class="p-6 space-y-6">
+<!-- AI Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size: 24px;">auto_awesome</span>
+<h3 class="text-white text-lg font-bold">AI Debrief</h3>
+</div>
+<span class="text-[10px] text-[#9db8af] bg-[#293833] px-2 py-1 rounded-full">Draft v1</span>
+</div>
+<!-- Debrief Cards -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-[#1c2622] rounded-xl p-4 border border-[#293833] group hover:border-[#3c534b] transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-[#9db8af] text-xs font-bold uppercase tracking-wider">Top 3 Pains</h4>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#9db8af] hover:text-white p-1"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="text-primary hover:text-green-400 p-1"><span class="material-symbols-outlined text-[16px]">check</span></button>
+</div>
+</div>
+<ul class="list-disc list-inside text-sm text-white space-y-1">
+<li>Inefficient manual invoicing process</li>
+<li>Losing track of physical receipts</li>
+<li>High cost of manual data entry</li>
+</ul>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#1c2622] rounded-xl p-4 border border-[#293833] group hover:border-[#3c534b] transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-[#9db8af] text-xs font-bold uppercase tracking-wider">Current Workaround</h4>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#9db8af] hover:text-white p-1"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="text-primary hover:text-green-400 p-1"><span class="material-symbols-outlined text-[16px]">check</span></button>
+</div>
+</div>
+<p class="text-sm text-white">Using Excel spreadsheets + Dropbox folder. Paying a freelancer $500/mo.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#1c2622] rounded-xl p-4 border border-[#293833] group hover:border-[#3c534b] transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-[#9db8af] text-xs font-bold uppercase tracking-wider">Next Steps</h4>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[#9db8af] hover:text-white p-1"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="text-primary hover:text-green-400 p-1"><span class="material-symbols-outlined text-[16px]">check</span></button>
+</div>
+</div>
+<p class="text-sm text-white">Schedule follow-up to show "One-Click Scan" prototype. Validate $100/mo pricing.</p>
+</div>
+</div>
+<hr class="border-[#293833]"/>
+<!-- Resolution Thread -->
+<div class="flex flex-col h-full">
+<h3 class="text-white text-base font-bold mb-4">Resolution Thread</h3>
+<div class="space-y-4 mb-4">
+<!-- Comment -->
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 shrink-0 border border-[#293833]" data-alt="Mentor avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCagYlDfleIOokk2BUQjTJfC_vBcXafeJ5flu_6bvkGSw5r452dTrpbbODVkNiDyXnx_UH3weRa6z4oh3Id5E2osuQzwV85DXQ8SlVehzYj3deNto02uBcnj1nVI07G1HPbs-HnWJb1q034vNzIAGQ-N-izGlqpMQoQ6AQ3XjM37abtMQ1vvyYN8rgj37OfErceQaYlxjx44aQDXkyVbTXdChXKDJHtYBV5bzyqXn5joIHRsd9Wa_bJGzv4gR0LpiU64pc2MJMysMQ");'></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-white text-sm font-bold">Sarah Jenkins</span>
+<span class="text-[#9db8af] text-xs">2h ago</span>
+</div>
+<div class="bg-[#1c2622] p-3 rounded-lg rounded-tl-none border border-[#293833]">
+<p class="text-sm text-white leading-relaxed">Good catch on the pricing signal at <span class="text-primary cursor-pointer hover:underline">04:30</span>, but dig deeper into the 'why' next time. Why is the manual process a mess specifically?</p>
+</div>
+<div class="flex gap-3 mt-1 ml-1">
+<button class="text-xs text-[#9db8af] hover:text-white font-medium">Reply</button>
+<button class="text-xs text-[#9db8af] hover:text-white font-medium">Resolve</button>
+</div>
+</div>
+</div>
+<!-- Comment Reply -->
+<div class="flex gap-3 pl-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-6 shrink-0 border border-[#293833]" data-alt="Founder avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAGWbx0ROCEERbs_Rhnz5Ux4LbUqbv11tyBhEsPnVCdevgOcgL1FwfIqDumgHcEwGbupIYnZSwss0RFDXz1e_f6XN8-X789ytbBVIXXc1a3KUObZOkNJCwJ8HZeX2V8Chkl1bs-A4b3QtjE5Px3r3-gJMnSLzlcMWuEw3ZNljnwJwNbWU8z1KbaEFRrNId20Z5ztou5hGegfX-6Wpc6bQy6c4DumMUPN01IQOBxm_fVsQeslzTQPcPmKh_ogDsRYoscXnqeK_hvdjk");'></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-white text-sm font-bold">Alex Smith</span>
+<span class="text-[#9db8af] text-xs">1h ago</span>
+</div>
+<div class="bg-[#293833] p-2 rounded-lg rounded-tl-none">
+<p class="text-sm text-white leading-relaxed">Noted. I got too excited about the $500 figure.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input -->
+<div class="mt-auto pt-2">
+<div class="relative">
+<input class="w-full bg-[#1c2622] border border-[#293833] rounded-lg pl-4 pr-10 py-3 text-sm text-white placeholder-[#5c7068] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Add a comment..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-primary hover:bg-primary/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

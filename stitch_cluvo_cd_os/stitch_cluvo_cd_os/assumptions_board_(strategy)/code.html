@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assumptions Board - Strategy Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211c",
+                        "card-dark": "#1c2623",
+                        "card-hover": "#25302d",
+                        "status-unclear": "#64748b",
+                        "status-supported": "#19e6a2",
+                        "status-contradicted": "#ef4444",
+                        "status-pivoted": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 font-display antialiased min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#293833] px-6 py-4 bg-white dark:bg-[#111815] shrink-0 z-20">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-black">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Startup Accelerator</h2>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Learning Velocity</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Meetings</a>
+<a class="text-slate-900 dark:text-white text-sm font-bold border-b-2 border-primary py-1" href="#">Assumptions</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-[#293833] text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCrxbx-1BMVMPg47QfbvYXx2ZuYPFCnFOTP-j2W3jmos8byv-u0SgEPYEcr_sD70trZQ_ACJYrH8bohwI3aUWSwkTX_vBEaux1cFJ9wEfDPZTnGkV9Hmhkc7Bqnsk7MQHOob3ry8nUscyGSwljyFjTd8UFK0mRX8daw0jZop39yJIza2mulRav3y8IWrRXaTLiur99jU5iEFmd5zaHkEAtAHqAcQXtBxjxG0SZIQn-wGWhhU9Yf34J3fH0UZElLUvWOr7YQktXUNw8");'>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden relative">
+<!-- Page Header & Actions -->
+<div class="px-6 py-6 shrink-0">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<!-- Title & Context -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="text-3xl font-black tracking-tight">Assumptions Board</h1>
+<span class="px-2 py-0.5 rounded text-xs font-bold bg-primary/20 text-primary uppercase tracking-wider">Strategy</span>
+</div>
+<p class="text-slate-500 dark:text-[#9db8af] text-sm max-w-xl">
+                        Track and validate your strategic hypotheses. Drag cards to update their status based on evidence.
+                    </p>
+</div>
+<!-- Filters & Primary Action -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="hidden md:flex bg-white dark:bg-[#1c2623] rounded-lg p-1 border border-slate-200 dark:border-[#293833]">
+<button class="px-3 py-1.5 rounded text-xs font-medium bg-slate-100 dark:bg-[#293833] text-slate-900 dark:text-white">Board</button>
+<button class="px-3 py-1.5 rounded text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">List</button>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-[#293833] mx-1 hidden md:block"></div>
+<button class="flex h-10 items-center gap-2 rounded-lg border border-slate-200 dark:border-[#293833] bg-transparent px-3 hover:bg-slate-50 dark:hover:bg-[#1c2623] transition-colors">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+<span class="text-sm font-medium">Sort by Confidence</span>
+</button>
+<button class="flex h-10 items-center gap-2 rounded-lg border border-slate-200 dark:border-[#293833] bg-transparent px-3 hover:bg-slate-50 dark:hover:bg-[#1c2623] transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="text-sm font-medium">Filter</span>
+</button>
+<button class="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 hover:bg-emerald-400 transition-colors shadow-lg shadow-primary/20 text-slate-900 font-bold">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-sm">New Hypothesis</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Kanban Board Container -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden px-6 pb-6">
+<div class="flex h-full gap-6 min-w-[1200px]">
+<!-- Column 1: Unclear -->
+<div class="flex flex-col w-80 shrink-0 h-full">
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center size-6 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold">?</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Unclear</h3>
+<span class="text-slate-400 dark:text-slate-500 text-sm font-medium">3</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 bg-slate-100 dark:bg-[#161f1b] rounded-xl p-2 flex flex-col gap-3 overflow-y-auto border border-slate-200 dark:border-[#293833]">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] hover:border-primary/50 cursor-grab active:cursor-grabbing transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase">Pricing</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug">Users will pay $50/mo for the premium tier features.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Confidence</span>
+<span>15%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-status-unclear w-[15%] rounded-full"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+<span>2 Interviews</span>
+</div>
+<div class="flex -space-x-2">
+<div class="size-5 rounded-full bg-slate-300 ring-2 ring-white dark:ring-card-dark" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQhKY339JuQdK2gRDV11tGrg8cS1qXrBW_rWPu_K4A5NbYxqbAky1R3sC6RGzrXWCEogj1ozVQW6zJ7las4cIZ_GORZX98_0dj70o9cLWpObJogof66eQ4j_aU-Uqx_QdtpByD1TczT54H3Up3y4ExH_VJgs4plCXzSAFZggKDO7cegDbLu0Gpd818zr_30gHmxvsLbpu9mnnkTcIRcaFihcUjpxi2xw4tJLqWMfe2TKocyKPt6AqvfvqgvKVANmzdLpJZye-GTgo'); background-size: cover;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] hover:border-primary/50 cursor-grab active:cursor-grabbing transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase">Retention</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug">Weekly email digests increase user retention by 20%.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Confidence</span>
+<span>5%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-status-unclear w-[5%] rounded-full"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>0 Data</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] hover:border-primary/50 cursor-grab active:cursor-grabbing transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase">Marketing</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug">LinkedIn ads will have a CAC lower than $100.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Confidence</span>
+<span>10%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-status-unclear w-[10%] rounded-full"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">ads_click</span>
+<span>1 Campaign</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-2 text-sm text-slate-500 dark:text-slate-400 hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Card
+                    </button>
+</div>
+<!-- Column 2: Supported -->
+<div class="flex flex-col w-80 shrink-0 h-full">
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center size-6 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold border border-emerald-200 dark:border-emerald-800">✓</span>
+<h3 class="font-bold text-slate-700 dark:text-white">Supported</h3>
+<span class="bg-primary/20 text-primary text-xs font-bold px-1.5 py-0.5 rounded-full">2</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 bg-slate-100 dark:bg-[#161f1b] rounded-xl p-2 flex flex-col gap-3 overflow-y-auto border border-slate-200 dark:border-[#293833] relative">
+<!-- Decorative gradient for "Winning" column -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-l-4 border-slate-200 dark:border-[#293833] !border-l-primary cursor-grab active:cursor-grabbing transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 uppercase">Product Market Fit</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug">Designers need a faster way to export assets to developers.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span class="text-emerald-500 font-bold">High Confidence</span>
+<span class="text-emerald-500 font-bold">92%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] rounded-full shadow-[0_0_10px_rgba(25,230,162,0.5)]"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">group</span>
+<span>15 User Tests</span>
+</div>
+<div class="flex -space-x-2">
+<div class="size-5 rounded-full bg-slate-300 ring-2 ring-white dark:ring-card-dark" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-2hVy6l6lhUzfQDqDLzAipeLVGTc9LI-2Z6RvHpQno__a-smsH775N5X5RhPEIayppYmZRWgXZVDmMZuuWDUol5jjwgFMS9BvCPfBTnRtNZENmUrvll0Rkh-8gFZsbQbgTsI1iLJ9CrKh8PhMjBcAVqwFMFKbcvsmJ-Qc4EB9lMgEHCrMgSoXwqyL6x58y2O2QZErVDwkX94EGY2fSeEshej925E33EdU5bmvAKiE9M7e5xB4zRMRH6bKpnr6Y_CW_boy3stgHB4'); background-size: cover;"></div>
+<div class="size-5 rounded-full bg-slate-300 ring-2 ring-white dark:ring-card-dark" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARmjbq09-QfjZuwsJ8zHeEg15hm43Mom9AuRnFl5AX5nkM-qWc-UsHdjNKv8cl2dz848BP-NnRvP1WFf82JTOF1QO-9sDCsb2r8jjUMHRFbK2adgRiwcdlY0BfriSFqSlMOQ4tE7B4ipPxQWEHV-ok8VJgiBuL08HnLZQEXTevlmrM0INgJMTSuuhRoCptG8w9jShOerNVmmSBDVlsaiDWB8MkEAW_Wls0X-RSo89WkcMAuA7-m0p0OoK0ki9rK9EBvPkOgaC6CEE'); background-size: cover;"></div>
+<div class="size-5 rounded-full bg-slate-300 ring-2 ring-white dark:ring-card-dark flex items-center justify-center text-[8px] bg-slate-700 text-white font-bold">+3</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] hover:border-primary/50 cursor-grab active:cursor-grabbing transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 uppercase">Onboarding</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug">Interactive checklist improves activation by 2x.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Confidence</span>
+<span>78%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%] rounded-full shadow-[0_0_10px_rgba(25,230,162,0.3)]"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">bar_chart</span>
+<span>Analytics Data</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: Contradicted -->
+<div class="flex flex-col w-80 shrink-0 h-full">
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center size-6 rounded bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold border border-red-200 dark:border-red-800">✕</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Contradicted</h3>
+<span class="text-slate-400 dark:text-slate-500 text-sm font-medium">1</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 bg-slate-100 dark:bg-[#161f1b] rounded-xl p-2 flex flex-col gap-3 overflow-y-auto border border-slate-200 dark:border-[#293833]">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] hover:border-red-500/50 cursor-grab active:cursor-grabbing transition-all opacity-80 hover:opacity-100">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 uppercase">Mobile App</span>
+<button class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<p class="text-sm font-semibold mb-4 leading-snug line-through decoration-slate-500 decoration-2">Users prefer a native mobile app for drafting content.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span class="text-red-500">Disproven</span>
+<span class="text-slate-400">0% Conf</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-status-contradicted w-full rounded-full"></div>
+</div>
+<div class="flex items-center gap-4 pt-1 border-t border-slate-100 dark:border-[#293833]">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>20 Survey Responses</span>
+</div>
+</div>
+<div class="p-2 bg-red-50 dark:bg-red-900/20 rounded text-xs text-red-800 dark:text-red-300 italic">
+                                    "I only draft on my laptop." - 90% of users
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Pivoted -->
+<div class="flex flex-col w-80 shrink-0 h-full">
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<span class="flex items-center justify-center size-6 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-800">⤮</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Pivoted</h3>
+<span class="text-slate-400 dark:text-slate-500 text-sm font-medium">2</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 bg-slate-100 dark:bg-[#161f1b] rounded-xl p-2 flex flex-col gap-3 overflow-y-auto border border-slate-200 dark:border-[#293833]">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 uppercase">Target Audience</span>
+</div>
+<p class="text-sm font-semibold mb-2 leading-snug">Focus on Enterprise Clients</p>
+<p class="text-xs text-slate-500 mb-2">Pivot Reason: Sales cycles too long.</p>
+<div class="flex items-center gap-1.5 text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Archived 2 days ago</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm hover:shadow-md dark:shadow-none border border-slate-200 dark:border-[#293833] opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 uppercase">Features</span>
+</div>
+<p class="text-sm font-semibold mb-2 leading-snug">AI Generated Content</p>
+<p class="text-xs text-slate-500 mb-2">Pivot Reason: High API costs.</p>
+<div class="flex items-center gap-1.5 text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Archived 1 week ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone Action -->
+<div class="absolute bottom-6 right-6">
+<button class="group flex items-center gap-3 px-4 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/20 hover:border-red-500/50 rounded-lg backdrop-blur-md transition-all">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="text-sm font-bold">Archive All &amp; Pivot Strategy</span>
+</button>
+</div>
+</main>
+</body></html>

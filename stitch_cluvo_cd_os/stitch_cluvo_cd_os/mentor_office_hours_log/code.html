@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mentor Office Hours Log</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e6a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#111815",
+                        "surface-dark": "#1c2622",
+                        "surface-border": "#293833",
+                        "text-secondary": "#9db8af",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        /* Custom scrollbar for timeline if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-white">
+<!-- Top Navigation -->
+<header class="w-full border-b border-surface-border bg-background-dark px-4 sm:px-10 py-3 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">token</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight hidden sm:block">Accelerator Portal</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-text-secondary hover:text-white transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-white text-sm font-medium" href="#">My Startups</a>
+<a class="text-text-secondary hover:text-white transition-colors text-sm font-medium" href="#">Office Hours</a>
+<a class="text-text-secondary hover:text-white transition-colors text-sm font-medium" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="bg-surface-border text-white text-sm rounded-lg block w-64 pl-10 p-2.5 focus:ring-primary focus:border-primary border-none placeholder-text-secondary" placeholder="Search startups..." type="text"/>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-surface-border" data-alt="Mentor profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBA7tqiLhMccKslPLSqFKT5v4d_RpWk4ld5KLPaRHbbFQQPpY01c_cT4xnjEYWbJR9RpP4o0y9lxXWD1pRvBiH9Lr2lwWdHJEci2C1_OHyEv9lMaS09Zb5ILrb9mIK4ZvGhsugtnleORiW8x7uq-F4OS0Rzw2lIm-7WOKMqycu281_VRwEHIafxfaFYTTwX_YRUKtqCRvauY1wEg4_zOLtXpAMZ6jH4FndOEUrIVrBkpzBjZtO6Kx2tmHqZQ9edKnp3wKlfXslOcEs");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Profile Header -->
+<section class="bg-surface-dark border border-surface-border rounded-xl p-6 mb-8 shadow-lg">
+<div class="flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
+<div class="flex gap-5">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl size-24 shrink-0 shadow-inner border border-surface-border" data-alt="OmniTech Solutions Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqmVl7nnEfqlDdOBXDnVMq6kYZ0acfp2TKYorJXRFRII6p26t7rEemlV8n4HfYWGvo8WauCgSFwX-c-BBzfRS3qMTIVG58TbBdBSS30ShM8Ec81t429fkhGwM7lWOziNbj9OeHdns87ortMYE5USWpMGreyfDFDoagullA9Cjd3H618IBSqFZ4lmip8OD7oAFox8uHO_7dpftMSPpZp7ofr00Hd3nbxhcu9HJA11g70AQZDC-AH1QgQafMY4-vAEVBkngRHohUVms");'></div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-2xl font-bold text-white">OmniTech Solutions</h1>
+<span class="px-2 py-0.5 rounded text-xs font-bold bg-primary/20 text-primary border border-primary/30">Series A</span>
+</div>
+<p class="text-text-secondary text-sm mb-2">B2B SaaS • Supply Chain Automation</p>
+<div class="flex items-center gap-4 text-sm">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="font-bold">4.8/5</span>
+<span class="text-text-secondary font-normal ml-1">Coachability</span>
+</div>
+<div class="h-4 w-px bg-surface-border"></div>
+<div class="flex items-center gap-1 text-white">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">handshake</span>
+<span class="font-bold">12</span>
+<span class="text-text-secondary font-normal ml-1">Total Gives</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-3 w-full md:w-auto">
+<button class="flex items-center justify-center gap-2 bg-surface-border hover:bg-surface-border/80 text-white font-semibold py-2.5 px-5 rounded-lg text-sm transition-all flex-1 md:flex-initial">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+                        Schedule Meeting
+                    </button>
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-background-dark font-bold py-2.5 px-5 rounded-lg text-sm transition-all shadow-[0_0_15px_rgba(25,230,162,0.3)] flex-1 md:flex-initial">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+                        Log Session
+                    </button>
+</div>
+</div>
+<!-- Coachability Sparkline Visualization (Abstract) -->
+<div class="mt-6 pt-4 border-t border-surface-border">
+<div class="flex justify-between items-end mb-2">
+<p class="text-xs text-text-secondary uppercase tracking-wider font-semibold">Coachability Trend (Last 6 Months)</p>
+<p class="text-xs text-primary font-bold flex items-center"><span class="material-symbols-outlined text-sm mr-1">trending_up</span> Improving</p>
+</div>
+<div class="h-2 w-full bg-surface-border rounded-full overflow-hidden flex gap-0.5">
+<div class="h-full bg-primary/40 flex-1 rounded-sm"></div>
+<div class="h-full bg-primary/50 flex-1 rounded-sm"></div>
+<div class="h-full bg-primary/60 flex-1 rounded-sm"></div>
+<div class="h-full bg-primary/70 flex-1 rounded-sm"></div>
+<div class="h-full bg-primary/80 flex-1 rounded-sm"></div>
+<div class="h-full bg-primary flex-1 rounded-sm"></div>
+</div>
+</div>
+</section>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- LEFT COLUMN: History Log -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+                        Session History
+                    </h2>
+<div class="flex gap-2">
+<button class="text-text-secondary hover:text-white p-2 rounded-lg hover:bg-surface-border">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Session Entry 1 (Recent) -->
+<article class="bg-surface-dark border border-surface-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-5 border-b border-surface-border flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h3 class="text-white font-bold text-lg">Strategy Deep Dive: Market Expansion</h3>
+</div>
+<p class="text-text-secondary text-sm">October 24, 2023 • 45 min session</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#19e6a2]/10 text-primary border border-[#19e6a2]/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                Executed
+                            </span>
+</div>
+</div>
+<div class="p-6 grid gap-6">
+<!-- Mentor Feedback -->
+<div class="relative pl-6 border-l-2 border-primary">
+<div class="absolute -left-[9px] top-0 bg-background-dark text-primary rounded-full p-0.5 border border-surface-border">
+<span class="material-symbols-outlined text-[16px] block">psychology</span>
+</div>
+<h4 class="text-sm font-bold text-white mb-2 uppercase tracking-wide opacity-80">Mentor Feedback</h4>
+<p class="text-text-secondary leading-relaxed">
+                                Advised the founder to pause the B2C feature rollout. The current burn rate is too high to support dual go-to-market strategies. Recommended doubling down on the enterprise sales motion where LTV is significantly higher.
+                            </p>
+<div class="mt-3 flex gap-2">
+<span class="text-xs bg-surface-border px-2 py-1 rounded text-white/80">#Strategy</span>
+<span class="text-xs bg-surface-border px-2 py-1 rounded text-white/80">#ProductMarketFit</span>
+</div>
+</div>
+<!-- Founder Response -->
+<div class="relative pl-6 border-l-2 border-surface-border">
+<div class="absolute -left-[9px] top-0 bg-background-dark text-white rounded-full p-0.5 border border-surface-border">
+<span class="material-symbols-outlined text-[16px] block">person</span>
+</div>
+<h4 class="text-sm font-bold text-white mb-2 uppercase tracking-wide opacity-80">Founder Response &amp; Outcome</h4>
+<p class="text-gray-300 leading-relaxed">
+                                "We reviewed the CAC data after our call. You were right about the B2C efficiency. We've officially paused the mobile app dev to focus on the web portal for enterprise clients. Burn rate projected to drop by 25%."
+                            </p>
+</div>
+</div>
+<div class="bg-black/20 p-4 border-t border-surface-border flex justify-between items-center">
+<div class="text-xs text-text-secondary">Logged by <span class="text-white font-medium">Alex Chen</span></div>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                            View Full Transcript <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Session Entry 2 (Older) -->
+<article class="bg-surface-dark border border-surface-border rounded-xl overflow-hidden shadow-sm">
+<div class="p-5 border-b border-surface-border flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h3 class="text-white font-bold text-lg">Fundraising Deck Review</h3>
+</div>
+<p class="text-text-secondary text-sm">October 10, 2023 • 30 min session</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                                Resistant
+                            </span>
+</div>
+</div>
+<div class="p-6 grid gap-6">
+<!-- Mentor Feedback -->
+<div class="relative pl-6 border-l-2 border-primary">
+<div class="absolute -left-[9px] top-0 bg-background-dark text-primary rounded-full p-0.5 border border-surface-border">
+<span class="material-symbols-outlined text-[16px] block">psychology</span>
+</div>
+<h4 class="text-sm font-bold text-white mb-2 uppercase tracking-wide opacity-80">Mentor Feedback</h4>
+<p class="text-text-secondary leading-relaxed">
+                                The "Problem" slide is too academic. Investors need to feel the pain immediately. Suggested rewriting the headline to be more active and less descriptive. Also pointed out that the TAM calculation seems inflated.
+                            </p>
+</div>
+<!-- Founder Response -->
+<div class="relative pl-6 border-l-2 border-surface-border">
+<div class="absolute -left-[9px] top-0 bg-background-dark text-white rounded-full p-0.5 border border-surface-border">
+<span class="material-symbols-outlined text-[16px] block">person</span>
+</div>
+<h4 class="text-sm font-bold text-white mb-2 uppercase tracking-wide opacity-80">Founder Response &amp; Outcome</h4>
+<p class="text-gray-300 leading-relaxed">
+                                Updated slide 4 visually, but the founder pushed back hard on the TAM numbers. They believe the adjacent market is immediately addressable. I'm concerned this will hurt credibility with Series A VCs.
+                            </p>
+</div>
+</div>
+</article>
+</div>
+<!-- RIGHT COLUMN: Give Tracker -->
+<aside class="lg:col-span-1 space-y-6">
+<!-- Widget Header -->
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">volunteer_activism</span>
+                        Give Tracker
+                    </h2>
+<button class="bg-surface-border hover:bg-surface-border/80 text-white p-2 rounded-lg transition-colors" title="Add New Give">
+<span class="material-symbols-outlined block">add</span>
+</button>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-dark border border-surface-border p-3 rounded-xl">
+<p class="text-text-secondary text-xs font-medium mb-1">Active Intros</p>
+<p class="text-2xl font-bold text-white">4</p>
+</div>
+<div class="bg-surface-dark border border-surface-border p-3 rounded-xl">
+<p class="text-text-secondary text-xs font-medium mb-1">Success Rate</p>
+<p class="text-2xl font-bold text-primary">85%</p>
+</div>
+</div>
+<!-- Give List -->
+<div class="bg-surface-dark border border-surface-border rounded-xl flex flex-col divide-y divide-surface-border">
+<!-- Give Item 1 -->
+<div class="p-4 flex gap-3 group hover:bg-white/5 transition-colors cursor-pointer">
+<div class="mt-1 bg-blue-500/20 text-blue-400 p-2 rounded-lg h-fit">
+<span class="material-symbols-outlined text-[20px] block">connect_without_contact</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="text-sm font-bold text-white truncate">Intro to Sequoia Capital</h4>
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-1.5 py-0.5 rounded">Booked</span>
+</div>
+<p class="text-xs text-text-secondary mb-2">Intro to Roelof Botha for Series A lead.</p>
+<div class="text-[10px] text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 20
+                            </div>
+</div>
+</div>
+<!-- Give Item 2 -->
+<div class="p-4 flex gap-3 group hover:bg-white/5 transition-colors cursor-pointer">
+<div class="mt-1 bg-purple-500/20 text-purple-400 p-2 rounded-lg h-fit">
+<span class="material-symbols-outlined text-[20px] block">person_add</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="text-sm font-bold text-white truncate">Head of Sales Candidate</h4>
+<span class="text-[10px] font-bold uppercase tracking-wider text-green-400 bg-green-400/10 px-1.5 py-0.5 rounded">Hired</span>
+</div>
+<p class="text-xs text-text-secondary mb-2">Referred Sarah Jenkins from previous cohort.</p>
+<div class="text-[10px] text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Sep 15
+                            </div>
+</div>
+</div>
+<!-- Give Item 3 -->
+<div class="p-4 flex gap-3 group hover:bg-white/5 transition-colors cursor-pointer">
+<div class="mt-1 bg-orange-500/20 text-orange-400 p-2 rounded-lg h-fit">
+<span class="material-symbols-outlined text-[20px] block">cloud</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="text-sm font-bold text-white truncate">$100k AWS Credits</h4>
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-secondary bg-surface-border px-1.5 py-0.5 rounded">Redeemed</span>
+</div>
+<p class="text-xs text-text-secondary mb-2">Approved via Activate program.</p>
+<div class="text-[10px] text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Aug 02
+                            </div>
+</div>
+</div>
+<!-- Give Item 4 -->
+<div class="p-4 flex gap-3 group hover:bg-white/5 transition-colors cursor-pointer">
+<div class="mt-1 bg-blue-500/20 text-blue-400 p-2 rounded-lg h-fit">
+<span class="material-symbols-outlined text-[20px] block">connect_without_contact</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="text-sm font-bold text-white truncate">Intro to Design Partner</h4>
+<span class="text-[10px] font-bold uppercase tracking-wider text-yellow-500 bg-yellow-500/10 px-1.5 py-0.5 rounded">Pending</span>
+</div>
+<p class="text-xs text-text-secondary mb-2">Intro to Stripe Engineering Lead.</p>
+<div class="text-[10px] text-text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Yesterday
+                            </div>
+</div>
+</div>
+</div>
+<button class="w-full py-3 rounded-lg border border-dashed border-surface-border text-text-secondary text-sm font-bold hover:bg-surface-border hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    View Past Gives
+                </button>
+</aside>
+</div>
+</main>
+</body></html>
